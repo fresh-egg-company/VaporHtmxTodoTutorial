@@ -1,0 +1,39 @@
+<div class="todo-summary">
+    <span>合計 #(totalCount)</span>
+    <span>未完了 #(activeCount)</span>
+    <span>完了 #(completedCount)</span>
+</div>
+
+#if(hasTodos):
+    <ul class="todo-list">
+        #for(todo in todos):
+            <li class="todo-item #(todo.completedClass)">
+                <form class="todo-toggle"
+                      hx-patch="/todos/#(todo.id)/toggle"
+                      hx-target="#todo-list"
+                      hx-swap="innerHTML">
+                    <button class="icon-button" type="submit" aria-label="#(todo.completedLabel)">
+                        #if(todo.isCompleted):
+                            <span aria-hidden="true">✓</span>
+                        #else:
+                            <span aria-hidden="true"></span>
+                        #endif
+                    </button>
+                </form>
+
+                <span class="todo-title">#(todo.title)</span>
+
+                <button class="delete-button"
+                        type="button"
+                        hx-delete="/todos/#(todo.id)"
+                        hx-target="#todo-list"
+                        hx-swap="innerHTML"
+                        aria-label="削除">
+                    削除
+                </button>
+            </li>
+        #endfor
+    </ul>
+#else:
+    <p class="empty-message">Todoはまだありません。</p>
+#endif

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>#(title)</title>
+
+    <!-- Public/styles/app.css は FileMiddleware によって配信されます。 -->
+    <link rel="stylesheet" href="/styles/app.css">
+
+    <!-- htmxはHTML属性だけで部分更新を実現する小さなJavaScriptライブラリです。 -->
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="todo-panel">
+            <p class="eyebrow">Vapor + Leaf + htmx</p>
+            <h1>Todoをすばやく追加して片付ける</h1>
+            <p class="lead">
+                フォーム送信、完了切替、削除のたびに、Todo一覧だけをサーバーで描画し直します。
+            </p>
+
+            <form class="todo-form"
+                  hx-post="/todos"
+                  hx-target="#todo-list"
+                  hx-swap="innerHTML"
+                  hx-on::after-request="if (event.detail.successful) this.reset()">
+                <label for="title">新しいTodo</label>
+                <div class="todo-row">
+                    <input id="title"
+                           name="title"
+                           type="text"
+                           placeholder="例: READMEを更新する"
+                           autocomplete="off"
+                           required>
+                    <button type="submit">追加</button>
+                </div>
+            </form>
+
+            <div id="todo-list" class="todo-region">
+                #extend("todoList", list)
+            </div>
+        </section>
+    </main>
+</body>
+</html>
